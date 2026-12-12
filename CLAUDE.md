@@ -41,12 +41,12 @@ file recorded as already tried and rejected.
 2. **Every doc in this repo**, not only the one already open.
 3. **The handover**, but only its current-state numbers.
 
-**Vault writes go through WSL, and note content must never appear on the command line.** The Bash
-tool re-quotes the wrapper, so backticks and apostrophes inside a note get executed or break the
-command. Write the note to a file first, then pass only literal paths:
+**Note content must never appear on the command line.** The Bash tool re-quotes a wrapper, so
+backticks and apostrophes inside a note get executed or break the command. Write the note to a
+file first, then append it with the installed tool, which takes paths only and needs no WSL:
 
 ```
-wsl -d Ubuntu -- bash -lc 'cat /mnt/c/<tmp>/note.md >> /mnt/c/Users/aayus/Documents/Knowledge-Vault/Projects/Continuation-Pipeline/index.md'
+python ~/.claude/bin/vault-note.py Continuation-Pipeline <tmp>/note.md
 ```
 
 **Updating docs means making them TRUE, not just appending what shipped.** Correct or strike a
@@ -56,8 +56,8 @@ instead of trusting what the file says.
 
 ## How work gets built here
 
-Per the global CLAUDE.md, implementation is delegated to the pipeline (`deepseek` for a module
-or a real refactor, `free` for boilerplate) with `--verify` and a review of the diff. Design, SDK
+Per the global CLAUDE.md, implementation is delegated to the pipeline (name no backend: it
+defaults to `deepseek`) with `--verify` and a review of the diff. Design, SDK
 research, and security judgement stay in-session.
 
 Each slice gets a spec in `docs/superpowers/specs/` **before** it is built.
@@ -66,7 +66,7 @@ Verify before claiming anything works. It has to run inside WSL, because `node_m
 are POSIX symlinks and `tsc`/`tsx` are "not recognized" on the Windows side:
 
 ```bash
-wsl -d Ubuntu -- bash -lc 'source ~/.nvm/nvm.sh && cd "/mnt/c/Users/aayus/dev/Projects/Continuation Pipeline/bridge" && npm run verify'
+wsl -d Ubuntu -- bash -lc 'source ~/.nvm/nvm.sh && cd /mnt/c/Users/aayus/dev/Projects/doko-stack/tools/continuation-pipeline/bridge && npm run verify'
 ```
 
 That is `tsc --noEmit` plus the `node:test` suite. `delegate --verify` runs through Windows cmd
