@@ -1,6 +1,6 @@
 # Continuation Pipeline
 
-[![CI](https://github.com/aayushpokhrel1/continuation-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/aayushpokhrel1/continuation-pipeline/actions/workflows/ci.yml)
+[![CI](https://github.com/enamelvault/continuation-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/enamelvault/continuation-pipeline/actions/workflows/ci.yml)
 
 **Secure phone to workstation access to Claude Code. Drive the coding agent
 running on your own machine, with all of its local repos, tools, and files,
@@ -257,9 +257,9 @@ from the phone. The terminal path stands on its own regardless of how far the ap
 
 Part of a small family of "wire a capability cleanly into Claude Code" setups:
 
-- [**Knowledge Pipeline**](https://github.com/aayushpokhrel1/knowledge-pipeline):
+- [**Knowledge Pipeline**](https://github.com/enamelvault/knowledge-pipeline):
   Obsidian + Graphify + claude-obsidian, a local first knowledge stack.
-- [**Delegation Pipeline**](https://github.com/aayushpokhrel1/delegation-pipeline):
+- [**Delegation Pipeline**](https://github.com/enamelvault/delegation-pipeline):
   offload token heavy grunt work to free or cheap models.
 
 Continuation Pipeline is the third: it moves *where you can drive the agent from*,
